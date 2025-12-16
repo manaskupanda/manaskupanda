@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 Fest Payment  2026🌸</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background:
+    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+    url('bg.jpg') center/cover no-repeat fixed;
+  min-height:100vh;
+}
+
+.header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 18px;
+  background:rgba(255,255,255,0.95);
+  box-shadow:0 4px 10px rgba(0,0,0,.2);
+}
+
+.header img{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  border:3px solid #25D366;
+}
+
+.header b{
+  font-size:20px;
+}
+
+.title{
+  text-align:center;
+  margin:25px 10px;
+  font-size:30px;
+  font-weight:700;
+  color:#fff;
+  letter-spacing:2px;
+}
+
+.card{
+  max-width:380px;
+  margin:auto;
+  background:#fff;
+  border-radius:22px;
+  padding:25px 20px;
+  box-shadow:0 15px 40px rgba(0,0,0,.35);
+  text-align:center;
+}
+
+.card h3{
+  margin:10px 0;
+  font-size:22px;
+}
+
+.qr img{
+  width:220px;
+  border-radius:16px;
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+}
+
+.upi{
+  margin:12px 0;
+  font-weight:600;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border-radius:10px;
+  border:1px solid #ccc;
+  font-size:15px;
+}
+
+.pay{
+  background:#25D366;
+  color:#fff;
+  padding:15px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  width:100%;
+  margin-top:12px;
+}
+
+.note{
+  font-size:14px;
+  color:#444;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <img src="admin.jpg">
+  <b>Admin Panel</b>
+</div>
+
+<div class="title">🌸 Bela Bihar High School 2026 🌸</div>
+
+<div class="card">
+  <h3>Pay ₹300</h3>
+
+  <div class="qr">
+    <img src="qr.jpg">
+  </div>
+
+  <div class="upi">UPI : 8984166619@ybl</div>
+
+  <input id="name" placeholder="Your Name">
+  <input id="phone" placeholder="Phone Number">
+
+  <button class="pay" onclick="payNow()">Pay ₹300</button>
+
+  <div class="note">
+    ✔ Payment ke baad screenshot <br>
+    ✔ WhatsApp pe admin ko bheje
+  </div>
+</div>
+
+<script>
+function payNow(){
+  let name = document.getElementById("name").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+
+  if(!name || !phone){
+    alert("Name aur Phone number bharo");
+    return;
+  }
+
+  // 🔹 Step 1: Open UPI App
+  window.location.href =
+  "upi://pay?pa=yourupi@bank&pn=FestPayment&am=300&cu=INR";
+
+  // 🔹 Step 2: Open WhatsApp after 2 sec
+  setTimeout(()=>{
+    let msg =
+    `Hello Admin 👋%0A
+Name: ${name}%0A
+Phone: ${phone}%0A
+Maine ₹300 payment kar diya hai.%0A
+Screenshot attached below 👇`;
+
+    window.location.href =
+    "https://wa.me/8984166619?text=" + msg;
+  },2000);
+}
+</script>
+
+</body>
+</html>
